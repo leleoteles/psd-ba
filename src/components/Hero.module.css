@@ -1,0 +1,25 @@
+.hero {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+    /* Fallback color */
+    overflow: hidden;
+}
+
+.imageContainer {
+    width: 100%;
+    max-width: 100%;
+    /* Ensure it doesn't overflow horizontally */
+}
+
+.bannerImage {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Removes bottom space causing layout gaps */
+    object-fit: cover;
+}
+
+/* Optional: Add a subtle shadow or specific styling if requested, but for now clean image display */

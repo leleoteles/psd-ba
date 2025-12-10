@@ -1,0 +1,131 @@
+.highlightsSection {
+    padding: 4rem 1rem;
+    background-color: #FFFFFF;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+    font-size: 2.5rem;
+    font-weight: 800;
+    /* Extra bold */
+    color: #8CC63F;
+    /* PSD Green */
+    flex-shrink: 0;
+}
+
+.titleLine {
+    height: 3px;
+    background-color: #8CC63F;
+    width: 60%;
+    flex-grow: 1;
+    /* Extend to fill space if needed, or fixed width like 60%? Image shows it ending before right edge */
+    max-width: 800px;
+    border-radius: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    /* Featured column is wider */
+    gap: 2rem;
+}
+
+.mainColumn {
+    display: flex;
+    flex-direction: column;
+}
+
+.sideColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.newsCard {
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+    /* No border radius on card itself, text is outside image. Maybe image radius? */
+}
+
+.imageContainer {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    /* Smooth corners for images */
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.newsCard:hover .image {
+    transform: scale(1.05);
+    /* Zoom effect on hover */
+}
+
+.largeCard .imageContainer {
+    aspect-ratio: 16 / 9;
+    /* Landscape for main news */
+}
+
+.smallCard .imageContainer {
+    aspect-ratio: 16 / 8;
+    /* Slightly shorter/wider feel or just standard landscape */
+    height: 180px;
+}
+
+.content {
+    padding: 0.5rem 0;
+}
+
+.largeTitle {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #004990;
+    /* PSD Blue */
+    line-height: 1.2;
+}
+
+.smallTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #004990;
+    line-height: 1.3;
+}
+
+/* Tablet / Mobile Responsive */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .largeTitle {
+        font-size: 1.6rem;
+    }
+
+    .smallCard .imageContainer {
+        height: auto;
+        aspect-ratio: 16/9;
+    }
+
+    .sectionTitle {
+        font-size: 2rem;
+    }
+}

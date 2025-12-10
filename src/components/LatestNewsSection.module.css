@@ -1,0 +1,198 @@
+.section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #004990;
+    /* PSD Blue */
+    font-weight: 800;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.line {
+    flex-grow: 1;
+    height: 3px;
+    background-color: #004990;
+    margin-left: 1.5rem;
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+
+.newsList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.newsCard {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.newsCard:hover {
+    transform: translateY(-5px);
+}
+
+.newsImageWrapper {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.newsImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.newsContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.newsTag {
+    font-size: 0.75rem;
+    color: #004990;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.newsTitle {
+    font-size: 1rem;
+    color: #004990;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 0;
+    /* Limit lines if needed */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.newsDate {
+    font-size: 0.75rem;
+    color: #004990;
+    opacity: 0.8;
+}
+
+/* Side Banner */
+.banner {
+    background-color: #8CC63F;
+    /* PSD Green */
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: transform 0.2s;
+    /* Aspect ratio loosely based on image */
+    min-height: 400px;
+}
+
+.banner:hover {
+    transform: scale(1.02);
+}
+
+.bannerImageWrapper {
+    width: 100%;
+    height: 55%;
+    overflow: hidden;
+    /* Curved bottom edge for image inside banner */
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: -20px;
+    /* Pull text up or layout adjustment */
+}
+
+/* Using a mask or overlay for the curve might be complex, 
+   the image shows the photo is in a container with a white border maybe? 
+   Actually the photo is just top part, green bottom part. 
+   The photo has a mask or is inside a shape.
+   Looking at reference: Photo is a rounded square/circle cutout floating? 
+   No, it's a photo at top, blended into green?
+   Wait, the reference shows the photo is inside a rounded white shape or just regular?
+   It looks like the banner is a green card.
+   The photo contains a person. The photo area has padding?
+   Actually, let's just make it a green card with an image at the top.
+*/
+.bannerImageWrapper {
+    width: 100%;
+    padding: 1rem 1rem 0 1rem;
+    /* The reference shows the image has rounded corners and sits inside the green card? */
+    height: 60%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.bannerImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    /* Or maybe circle? Reference looks like a rounded rect */
+}
+
+
+.bannerContent {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    color: #FFFFFF;
+}
+
+.bannerTextSmall {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.bannerTextLarge {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .newsList {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        min-height: 300px;
+    }
+}

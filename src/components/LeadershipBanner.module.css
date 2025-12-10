@@ -1,0 +1,18 @@
+.section {
+    width: 100%;
+    margin-top: 4rem;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.fullBannerImage {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 73, 144, 0.2);
+    display: block;
+}

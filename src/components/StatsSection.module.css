@@ -1,0 +1,123 @@
+.statsSection {
+    background-color: #004990;
+    /* Matches --psd-blue but hardcoded for safety based on image look */
+    padding: 4rem 1rem 0;
+    /* Top/Side padding, bottom handled by wave container */
+    position: relative;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    padding-bottom: 3rem;
+    /* Space before wave effectively */
+}
+
+.contentContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 2rem;
+}
+
+.title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    /* Extra bold */
+    margin-bottom: 3rem;
+    letter-spacing: -0.5px;
+    /* Simulate the slightly italic/dynamic look if needed, usually MuseoModerno covers it */
+}
+
+.titleWhite {
+    color: #FFFFFF;
+}
+
+.titleGreen {
+    color: #8CC63F;
+    /* PSD Green approximation from image */
+    font-style: italic;
+    /* "junto com a Bahia" looks italicized in the image */
+}
+
+.titleCustom {
+    color: #E3F9D6;
+    /* Very light green/cream from the user swatch */
+    font-style: italic;
+}
+
+.cardsGrid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 73, 144, 0.3);
+    /* Slightly transparent background matching main blue */
+    backdrop-filter: blur(5px);
+    /* Subtle glass effect */
+    transition: all 0.3s ease;
+}
+
+.number {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    color: #FFFFFF;
+}
+
+.label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #FFCC00;
+    /* PSD Yellow */
+    line-height: 1.2;
+    text-transform: capitalize;
+}
+
+.bottomDecoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 1;
+}
+
+.waveSvg {
+    display: block;
+    width: 100%;
+    height: 60px;
+    /* Adjust height of the green strip */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .cardsGrid {
+        gap: 1rem;
+    }
+
+    .card {
+        width: 45%;
+        /* 2 per row on mobile */
+        padding: 1rem;
+    }
+
+    .number {
+        font-size: 2.5rem;
+    }
+}

@@ -1,0 +1,185 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    background: var(--psd-blue);
+    /* Solid Premium Blue */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5rem;
+    /* Reduced spacing for harmony */
+    padding: 0 3%;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    /* Premium shadow */
+    transition: all 0.3s ease;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    /* If text-based logo is needed as fallback */
+    color: var(--white);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.navLinks {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+.navLink {
+    color: var(--white);
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--psd-yellow);
+    transition: width 0.3s ease;
+}
+
+.navLink:hover {
+    color: var(--psd-yellow);
+}
+
+.navLink:hover::after {
+    width: 100%;
+}
+
+.ctaButton {
+    background-color: var(--psd-yellow);
+    color: var(--psd-blue-dark);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    /* Pill shape */
+    font-weight: 700;
+    font-size: 1rem;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 10px rgba(244, 184, 29, 0.3);
+}
+
+.ctaButton:hover {
+    background-color: var(--psd-yellow-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(244, 184, 29, 0.4);
+}
+
+.borderBottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--psd-yellow) 0%, #FFD700 50%, var(--psd-yellow) 100%);
+}
+
+/* Base states for components handled by JS toggle */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.mobileMenu {
+    display: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 900px) {
+    .navbar {
+        justify-content: space-between;
+        padding: 0 1.5rem;
+        gap: 0;
+    }
+
+    .desktopOnly {
+        display: none !important;
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 21px;
+        z-index: 1001;
+    }
+
+    .bar {
+        width: 100%;
+        height: 3px;
+        background-color: var(--white);
+        border-radius: 3px;
+        transition: all 0.3s ease-in-out;
+        transform-origin: 1px;
+    }
+
+    /* Hamburger Animation */
+    .bar.open:nth-child(1) {
+        transform: rotate(45deg);
+    }
+
+    .bar.open:nth-child(2) {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    .bar.open:nth-child(3) {
+        transform: rotate(-45deg);
+    }
+
+    .mobileMenu {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        width: 100%;
+        background-color: var(--psd-blue);
+        border-bottom: 4px solid var(--psd-yellow);
+        overflow: hidden;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .mobileNavLinks {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .navLink {
+        font-size: 1.3rem;
+        /* Slightly larger for mobile tap targets */
+    }
+}

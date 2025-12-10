@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=MuseoModerno:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --psd-blue: #004990;
+  /* Adjusted for a premium Navy/PSD look */
+  --psd-blue-dark: #003366;
+  --psd-yellow: #FFCC00;
+  /* Vibrant PSD yellow */
+  --psd-yellow-hover: #E6B800;
+  --white: #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-light: #F5F5F5;
+  --font-primary: 'MuseoModerno', sans-serif;
+  --nav-height: 100px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}

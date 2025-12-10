@@ -1,0 +1,196 @@
+.scrollSection {
+    height: 300vh;
+    /* Determines the scrolling distance/speed */
+    position: relative;
+    background-color: #004990;
+    /* Fallback */
+}
+
+.stickyContainer {
+    position: sticky;
+    top: 50px;
+    /* Offset from top */
+    height: 500px;
+    /* Further reduced fixed height */
+    width: 100%;
+    overflow: hidden;
+    background-color: #004990;
+    /* Deep Blue */
+    display: flex;
+    align-items: center;
+}
+
+/* Green curve decoration on the left/bottom */
+/* Background Image */
+.backgroundImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.contentContainer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 0 2rem 0 10rem;
+    /* Increased left padding to shift everything right */
+    height: 100%;
+}
+
+.textContainer {
+    flex: 0 0 300px;
+    /* Fixed width for the title */
+    /* Fixed width for the title */
+    margin-right: 4rem;
+}
+
+.title {
+    font-size: 2.8rem;
+    /* Increased from 2.2rem */
+    font-weight: 800;
+    font-style: italic;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.carouselContainer {
+    flex: 0 1 auto;
+    /* Don't grow indefinitely */
+    width: 750px;
+    /* Force width to fit 2 items + gap (320+320+64+margin) */
+    max-width: 100%;
+    overflow: hidden;
+    /* This acts as the mask */
+    margin-left: 6rem;
+    /* Move to the right */
+}
+
+.cardsTrack {
+    display: flex;
+    gap: 4rem;
+    /* Increased gap to space them out */
+    width: max-content;
+    /* Allow container to grow horizontally */
+}
+
+.card {
+    width: 320px;
+    /* Reduced further from 350px */
+    /* Increased to allow only ~2 to fit comfortably */
+    /* 2 visible approx on screen with title */
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.imageWrapper {
+    width: 100%;
+    aspect-ratio: 1/1;
+    /* Square images */
+    border-radius: 40px;
+    /* Highly rounded corners */
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background-color: #f0f0f0;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    text-align: center;
+}
+
+.name {
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    font-weight: 800;
+    margin: 0;
+}
+
+.role {
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.2rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .scrollSection {
+        height: auto;
+        /* Disable scroll-jacking on mobile */
+    }
+
+    .stickyContainer {
+        position: relative;
+        height: auto;
+        flex-direction: column;
+        padding: 4rem 1rem;
+        align-items: flex-start;
+    }
+
+    .backgroundDecoration {
+        width: 100%;
+        height: 30%;
+        bottom: auto;
+        top: 0;
+        border-radius: 0 0 50% 50%;
+        /* Top curve for mobile */
+    }
+
+    .contentContainer {
+        flex-direction: column;
+        padding: 0;
+    }
+
+    .textContainer {
+        margin-right: 0;
+        margin-bottom: 3rem;
+        flex: 0 0 auto;
+        text-align: center;
+        width: 100%;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .carouselContainer {
+        width: 100%;
+        overflow-x: auto;
+        /* Standard horizontal scroll */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cardsTrack {
+        /* Disable transform on mobile via inline style usually, or just use normal flow */
+        /* Note: The inline style x value from Framer Motion might conflict here. 
+           Ideally, we conditionally render structure or disable animation hook on mobile.
+           For now, we largely rely on desktop behavior or CSS overrides if possible, 
+           but 'x' is inline style. 
+        */
+        gap: 1.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .card {
+        width: 260px;
+    }
+}

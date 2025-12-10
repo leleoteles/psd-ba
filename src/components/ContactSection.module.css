@@ -1,0 +1,185 @@
+.section {
+    padding: 6rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    margin-bottom: 4rem;
+    /* Reduced spacing before footer */
+}
+
+.title {
+    font-size: 2.5rem;
+    color: #004990;
+    /* PSD Blue */
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.2;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid #8CC63F;
+    /* PSD Green border */
+    border-radius: 20px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    /* Very subtle shadow if any */
+}
+
+.formColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.input,
+.textarea {
+    padding: 1rem;
+    border: 1px solid #D1D5DB;
+    /* Light gray border */
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: #F9FAFB;
+    /* Very light gray bg */
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: #9CA3AF;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #004990;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.button {
+    background-color: #003060;
+    /* Deep blue button */
+    color: #fff;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 1rem;
+}
+
+.button:hover {
+    background-color: #002040;
+}
+
+.infoColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.infoTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1F2937;
+    /* Dark gray/black */
+    margin-bottom: 1rem;
+}
+
+.infoItem {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.iconWrapper {
+    width: 40px;
+    height: 40px;
+    background-color: #E5E7EB;
+    /* Light gray icon bg */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #004990;
+    flex-shrink: 0;
+}
+
+.infoContent {
+    display: flex;
+    flex-direction: column;
+}
+
+.infoLabel {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.infoText {
+    font-size: 1rem;
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+.hoursCard {
+    background-color: #F3F4F6;
+    /* Light gray/blue bg */
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid #E5E7EB;
+    margin-top: auto;
+    /* Push to bottom if space allows */
+}
+
+.hoursTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.hoursText {
+    font-size: 0.95rem;
+    color: #6B7280;
+    margin-bottom: 0.25rem;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+    .section {
+        padding: 4rem 1rem;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 3rem;
+    }
+
+    .title {
+        font-size: 2rem;
+    }
+}
